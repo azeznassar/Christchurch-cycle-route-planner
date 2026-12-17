@@ -1,6 +1,12 @@
 # Christchurch Cycle Route Planner
 
-A cycle route planner for **Christchurch and Banks Peninsula, New Zealand**: loop, out-and-back or one-way rides by distance or time, with hill, traffic and surface preferences, elevation profile, turn cues, 3D flyover and GPX/TCX export. It started life as a Bay Area planner called Fogline and has been re-targeted at Canterbury. It runs entirely in the browser as a single HTML file: the routing engine runs in a Web Worker, the map is MapLibre GL, and all map, elevation and road data is embedded in the page.
+A cycle route planner for **Christchurch and Banks Peninsula, New Zealand**: loop, out-and-back or one-way rides by distance or time, with hill, traffic and surface preferences, elevation profile, turn cues, 3D flyover and GPX/TCX export. It runs entirely in the browser as a single HTML file served by GitHub pages: the routing engine runs in a Web Worker, the map is MapLibre GL, and all map, elevation and road data is embedded in the page.
+
+https://azeznassar.github.io/Christchurch-cycle-route-planner/
+
+![The planner on a phone in light mode: plan a ride, fine-tune the route, pick a classic ride, elevation and stats, and cafés, water and bike paths on the map](docs/phone-gallery.png)
+
+*On a phone, the planner is a full-screen map under a bottom sheet with three heights (peek, half, full): plan a ride, fine-tune the route, try a classic ride, see the elevation and stats, and find cafés, water and bike paths on the map. The individual screenshots are in `docs/phone/`.*
 
 ![The Lyttelton Harbour Loop with everything on the map switched on: hill shading, bike paths and lanes, cafés, water fountains, restrooms, bike shops and peaks](docs/lyttelton-loop.png)
 
@@ -17,10 +23,6 @@ A cycle route planner for **Christchurch and Banks Peninsula, New Zealand**: loo
 <img src="docs/planner.png" alt="The default view: three 50 km loop options from Cathedral Square with an elevation profile" width="720">
 
 *The default view: three 50 km loops from Cathedral Square.*
-
-![The planner on a phone in light mode: plan a ride, fine-tune the route, pick a classic ride, elevation and stats, and cafés, water and bike paths on the map](docs/phone-gallery.png)
-
-*On a phone, the planner is a full-screen map under a bottom sheet with three heights (peek, half, full): plan a ride, fine-tune the route, try a classic ride, see the elevation and stats, and find cafés, water and bike paths on the map. The individual screenshots are in `docs/phone/`.*
 
 ## Features
 
