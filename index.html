@@ -91,6 +91,11 @@ svg.i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-widt
 
 #scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 2px 16px 20px; display: flex; flex-direction: column; gap: 14px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 #scroll > * { flex: none; }
+@media (max-width: 820px) {
+  /* phone: the name and Rides button scroll away with the content; only the handle and route summary stay pinned */
+  #scroll > .brand { padding: 0 0 6px; box-shadow: none !important; }
+  #panel.scrolled .grab { position: relative; z-index: 2; box-shadow: 0 1px 0 var(--hair), 0 8px 14px -12px rgba(8, 20, 23, .5); }
+}
 .lab { font: 600 13px/1 var(--cond); text-transform: none; color: var(--ink3); }
 section > .lab { display: block; margin-bottom: 8px; }
 
@@ -544,7 +549,7 @@ details.fine p { margin: 6px 0 0; }
       <div class="grp float">
         <button type="button" id="b3d" title="Tilt the map into 3D terrain" aria-pressed="false">3D</button>
         <button type="button" id="bfit" title="Fit the route" aria-label="Fit the route"><svg class="i"><use href="#i-fit"/></svg></button>
-        <button type="button" id="blayers" title="Map layers" aria-label="Map layers" aria-expanded="false"><svg class="i"><use href="#i-layers"/></svg></button>
+        <button type="button" id="blayers" title="Show on map" aria-label="Show on map" aria-expanded="false"><svg class="i"><use href="#i-layers"/></svg></button>
       </div>
     </div>
     <div id="layers" class="float" hidden>
@@ -1706,6 +1711,8 @@ function demTile(z, x, y) {
         const fc = clamp(cols[i], 1, W - 3) - c0;
         e = g[base] * (1 - fc) * (1 - fr) + g[base + 1] * fc * (1 - fr) + g[base + W] * (1 - fc) * fr + g[base + W + 1] * fc * fr;
       }
+      const ox = cols[i] < 0 ? -cols[i] : cols[i] > W - 1 ? cols[i] - (W - 1) : 0, oy = rows[j] < 0 ? -rows[j] : rows[j] > H - 1 ? rows[j] - (H - 1) : 0, od = ox > oy ? ox : oy;
+      if (od > 0) e *= od >= 40 ? 0 : (1 - od / 40) * (1 - od / 40);   // past the edge of the elevation data: fade to flat instead of smearing the edge row outwards
       const v = Math.max(0, e) + 32768, hi = Math.floor(v / 256);
       d[o++] = hi; d[o++] = Math.floor(v - hi * 256); d[o++] = Math.floor((v - Math.floor(v)) * 256); d[o++] = 255;
     }
@@ -1857,7 +1864,7 @@ function initMap() {
   const [w, s, e, n] = MAN.bbox;
   map = new maplibregl.Map({
     container: 'map', style: buildStyle(), center: [172.66, -43.54], zoom: 10.6, minZoom: 7.2, maxZoom: 17.5, maxPitch: 75,
-    maxBounds: [[w, s], [e, n]], attributionControl: false, dragRotate: true, pitchWithRotate: true, fadeDuration: 150,
+    maxBounds: [[w - 0.05, s - 0.16], [e + 0.05, n + 0.04]], attributionControl: false, dragRotate: true, pitchWithRotate: true, fadeDuration: 150,
   });
   map.on('styleimagemissing', (ev) => {
     if (ev.id !== 'arrow') return;
@@ -3055,8 +3062,9 @@ function initSheet() {
   const p = $('#panel'), g = $('#grab');
   const place = () => {
     const prof = $('#profile');
-    if (isPhone()) { if (prof.parentNode !== $('#profslot')) $('#profslot').appendChild(prof); setSheet(ui.sheet === 2 ? 1 : ui.sheet, false); }
-    else { if (prof.parentNode !== $('#mapwrap')) $('#mapwrap').insertBefore(prof, $('#loading')); p.style.height = ''; delete p.dataset.snap; }
+    const brand = p.querySelector('.brand'), sc = $('#scroll');
+    if (isPhone()) { if (prof.parentNode !== $('#profslot')) $('#profslot').appendChild(prof); if (brand.parentNode !== sc) sc.insertBefore(brand, sc.firstChild); setSheet(ui.sheet === 2 ? 1 : ui.sheet, false); }
+    else { if (prof.parentNode !== $('#mapwrap')) $('#mapwrap').insertBefore(prof, $('#loading')); if (brand.parentNode !== p) p.insertBefore(brand, sc); p.style.height = ''; delete p.dataset.snap; }
     if (map) { map.resize(); applyMapPad(); drawProfile(); }
   };
   phoneMq.addEventListener('change', place); window.addEventListener('resize', () => { if (isPhone()) setSheet(ui.sheet, false); });

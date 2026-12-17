@@ -2,9 +2,9 @@
 
 A cycle route planner for **Christchurch and Banks Peninsula, New Zealand**: loop, out-and-back or one-way rides by distance or time, with hill, traffic and surface preferences, elevation profile, turn cues, 3D flyover and GPX/TCX export. It started life as a Bay Area planner called Fogline and has been re-targeted at Canterbury. It runs entirely in the browser as a single HTML file: the routing engine runs in a Web Worker, the map is MapLibre GL, and all map, elevation and road data is embedded in the page.
 
-![The Lyttelton Harbour Loop with every map layer switched on: hill shading, bike paths and lanes, cafés, water fountains, restrooms, bike shops and peaks](docs/lyttelton-loop.png)
+![The Lyttelton Harbour Loop with everything on the map switched on: hill shading, bike paths and lanes, cafés, water fountains, restrooms, bike shops and peaks](docs/lyttelton-loop.png)
 
-*The Lyttelton Harbour Loop (47.0 km, 708 m of climbing) with every map layer on: hill shading, bike paths and lanes, cafés, water fountains, restrooms, bike shops, and peaks.*
+*The Lyttelton Harbour Loop (47.0 km, 708 m of climbing) with everything switched on under Show on map: hill shading, bike paths and lanes, cafés, water fountains, restrooms, bike shops, and peaks.*
 
 ![Central Christchurch close up, showing named cafés, the bike path and lane network, Hagley Park and the Hagley Park and Riccarton route](docs/city.png)
 
@@ -12,15 +12,15 @@ A cycle route planner for **Christchurch and Banks Peninsula, New Zealand**: loo
 
 ![The same planner in dark mode, with bright green routes over a dark map](docs/dark.png)
 
-*Dark mode, chosen under Appearance in the layers menu (or set it to follow your device).*
+*Dark mode, chosen under Appearance in the Show on map menu (or set it to follow your device).*
 
 <img src="docs/planner.png" alt="The default view: three 50 km loop options from Cathedral Square with an elevation profile" width="720">
 
 *The default view: three 50 km loops from Cathedral Square.*
 
-![The planner on a phone in light mode: plan a ride, fine-tune the route, pick a classic ride, ride detail, and every map layer switched on](docs/phone-gallery.png)
+![The planner on a phone in light mode: plan a ride, fine-tune the route, pick a classic ride, elevation and stats, and cafés, water and bike paths on the map](docs/phone-gallery.png)
 
-*On a phone, the planner is a full-screen map under a bottom sheet with three heights (peek, half, full): plan a ride, fine-tune the route, pick a classic, see the ride detail, and put every layer on the map. The individual screenshots are in `docs/phone/`.*
+*On a phone, the planner is a full-screen map under a bottom sheet with three heights (peek, half, full): plan a ride, fine-tune the route, try a classic ride, see the elevation and stats, and find cafés, water and bike paths on the map. The individual screenshots are in `docs/phone/`.*
 
 ## Features
 
@@ -29,14 +29,14 @@ A cycle route planner for **Christchurch and Banks Peninsula, New Zealand**: loo
 - **Route detail:** elevation profile (plain, by grade, by road type or by surface), climbs, turn-by-turn cues and a 3D flyover
 - **Take it with you:** export to GPX or TCX for Strava or Garmin, save rides, and import your own
 - **Eight classic rides** to start from, such as the Port Hills Summit Road and the Lyttelton Harbour Loop, each routed through the real engine so distance and climbing are true
-- **Phone first:** a full-screen map under a bottom sheet you pull up for settings and detail
-- **Appearance:** light by default, with Dark or System (follow your device) in the layers menu
-- **Map layers** you can switch on: cafés, water fountains, public restrooms, bike shops and repair stands, peaks and viewpoints
+- **Phone first:** a full-screen map under a bottom sheet you pull up for settings and detail; the name and Rides button scroll away so only the handle and route summary stay pinned
+- **Appearance:** light by default, with Dark or System (follow your device) in the Show on map menu
+- **Things on the map** you can switch on from the Show on map button: cafés, water fountains, public restrooms, bike shops and repair stands, peaks and viewpoints
 - **Natural-language ride box** that only appears when the page runs somewhere that supports it (claude.ai)
 
 ## Running it
 
-Open `index.html` in a browser, or serve it from any static host such as GitHub Pages. The page is self-contained, but it loads MapLibre GL from cdnjs, so it needs an internet connection. The interface uses your device's system font (San Francisco, Roboto or Segoe UI) It is light by default; under Appearance in the map layers menu you can switch to Dark or have it follow your device (System), and the choice is remembered.
+Open `index.html` in a browser, or serve it from any static host such as GitHub Pages. The page is self-contained, but it loads MapLibre GL from cdnjs, so it needs an internet connection. The interface uses your device's system font (San Francisco, Roboto or Segoe UI) It is light by default; under Appearance in the Show on map menu you can switch to Dark or have it follow your device (System), and the choice is remembered.
 
 ## Repository contents
 
@@ -53,6 +53,8 @@ test_route.js, boot_test.js tests
 patch.py, embed.py          record of how the original page was converted
 restyle.py                  the green and white restyle (colours, system fonts, basemap palette)
 themetoggle.py              adds the Light / Dark / System appearance setting
+headerfix.py                phone header scrolls with the content instead of staying pinned
+edgefix.py                  map limits and the terrain fade past the edge of the elevation data
 ```
 
 ## Data files
@@ -108,7 +110,7 @@ The screenshots in `docs/` were captured with headless Chromium (SwiftShader Web
 - **Ferries:** only the Diamond Harbour ferry (12 min, from OSM). Quail Island is skipped because its jetty is about 1 km from any rideable road; Ripapa Island is tagged no bikes. There is no timetable data, so the app tells riders to check the operator.
 - **No bridge or train features:** the Bay Area bridge rules and rail timetables were removed.
 - **Elevation gaps:** a 64 km2 strip on the north edge (lon 172.40-172.66, lat -43.44 to -43.40) and a 0.5 km2 speck are interpolated, not measured. The sea is set to 0.
-- **Map area:** panning and zooming out are limited to the area the data covers (Christchurch to Banks Peninsula), because there is no road, basemap or elevation data beyond it.
+- **Map area:** panning and zooming out are limited to the area the data covers (Christchurch to Banks Peninsula) plus a small margin, because there is no road, basemap or elevation data beyond it. Past the edge of the elevation data the terrain shading fades to flat.
 - **Elevation accuracy:** against 16 OSM peaks with an `ele` tag, median error -3.5 m, mean absolute error 5.7 m.
 - Elevation is bare-earth, so bridges and tunnels are interpolated between their ends.
 
