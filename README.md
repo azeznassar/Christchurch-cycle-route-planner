@@ -38,7 +38,9 @@ https://azeznassar.github.io/Christchurch-cycle-route-planner/
 
 ## Running it
 
-Open `index.html` in a browser, or serve it from any static host such as GitHub Pages. The page is self-contained, but it loads MapLibre GL from cdnjs, so it needs an internet connection. The interface uses your device's system font (San Francisco, Roboto or Segoe UI) It is light by default; under Appearance in the Show on map menu you can switch to Dark or have it follow your device (System), and the choice is remembered.
+https://azeznassar.github.io/Christchurch-cycle-route-planner/
+
+The page is self-contained, but it loads MapLibre GL from cdnjs, so it needs an internet connection. The interface uses your device's system font (San Francisco, Roboto or Segoe UI) It is light by default; under Appearance in the Show on map menu you can switch to Dark or have it follow your device (System), and the choice is remembered.
 
 ## Repository contents
 
