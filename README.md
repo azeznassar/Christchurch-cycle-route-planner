@@ -54,7 +54,6 @@ tiles.py                    basemap tiles
 extract_worker.py           pulls the routing engine out of index.html
 classics.js                 routes the classic rides through that engine
 test_route.js, boot_test.js tests
-patch.py, embed.py          record of how the original page was converted
 restyle.py                  the green and white restyle (colours, system fonts, basemap palette)
 themetoggle.py              adds the Light / Dark / System appearance setting
 headerfix.py                phone header scrolls with the content instead of staying pinned
@@ -99,7 +98,6 @@ Run in this order. Paths are hard-coded near the top of each script (`/mnt/user-
 5. `tiles.py` - filters Protomaps tiles at protobuf level (no re-encoding) and splits them into `base.wasm` + chunks
 6. `extract_worker.py index.html` - extracts the routing engine to `worker_src.js`
 7. `classics.js` - routes the eight classic rides through the real engine to get true distance and climbing
-8. `patch.py`, `embed.py` - one-off scripts that re-targeted the original Bay Area page (copy, defaults, start point, time zone, ride classics) and embedded the data. They assume the original page, so treat them as a record of the conversion rather than a reusable step.
 
 ## Tests
 
